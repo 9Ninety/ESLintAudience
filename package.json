@@ -1,0 +1,46 @@
+{
+  "name": "eslint-plugin-audience",
+  "version": "2.0.0",
+  "description": "ESLint rules enforcing JSDoc audience tags on exported declarations and blocking imports outside a file's allowed audiences",
+  "type": "module",
+  "exports": "./dist/index.mjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/9Ninety/ESLintAudience.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "prepublish": "pnpm typecheck && pnpm build",
+    "build": "tsdown",
+    "typecheck": "node node_modules/typescript-7/bin/tsc",
+    "lint": "eslint src/ tests/",
+    "test": "vitest run",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm build"
+  },
+  "peerDependencies": {
+    "@typescript-eslint/utils": "^8.58.0",
+    "eslint": "^10.1.0"
+  },
+  "keywords": [
+    "eslint",
+    "audience",
+    "jsdoc",
+    "architecture"
+  ],
+  "author": "9",
+  "license": "GPL-2.0-Only",
+  "packageManager": "pnpm@11.15.1",
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@typescript-eslint/parser": "^8.64.0",
+    "@typescript-eslint/utils": "^8.64.0",
+    "eslint": "^10.7.0",
+    "tsdown": "^0.22.12",
+    "typescript": "^6.0.3",
+    "typescript-7": "npm:typescript@^7.0.2",
+    "typescript-eslint": "^8.64.0",
+    "vitest": "^4.1.10"
+  }
+}
